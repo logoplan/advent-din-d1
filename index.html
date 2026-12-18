@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Кто спрятал «Динь»? День 1</title>
+<title>Тайна притихшего леса День 1</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -64,10 +64,11 @@ button{font-family:inherit;font-weight:800;color:inherit;cursor:pointer}
 .plan{background:#fff;border:3px solid #A9D6E5;border-radius:16px;padding:10px 14px;font-size:15px;line-height:1.4}.plan b{display:block;margin-bottom:2px;color:#44607C}.plan ol{margin:0;padding-left:20px}.plan li{margin:3px 0}
 .note{background:#FDF1CC;border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.4}
 @media (prefers-reduced-motion:reduce){.glow{animation:none!important}}
-.hint.clamp{cursor:pointer;position:relative;max-height:5.6em;overflow:hidden;padding-right:30px}
-.hint.clamp::after{content:"▾ ещё";position:absolute;right:8px;bottom:3px;font-size:13px;font-weight:700;color:#44607C;background:#FDF1CC;padding-left:8px}
+.hint.clamp{cursor:pointer;position:relative;max-height:calc(4.05em + 17px);overflow:hidden;padding-right:62px}
+.hint.clamp::after{content:"ещё ▾";position:absolute;right:8px;bottom:6px;font-size:13px;font-weight:700;color:#44607C;background:#FDF1CC;padding-left:6px}
 .hint.clamp.open{max-height:none}
-.hint.clamp.open::after{content:"▴"}
+.hint.clamp.open::after{content:"свернуть ▴"}
+.brand{margin-top:14px;padding:6px 0 10px;text-align:center;font-size:12px;line-height:1.35;color:#6B7F99;letter-spacing:.02em}.brand b{display:block;font-size:13px;letter-spacing:.14em;color:#44607C}
 /* рамка вплотную к картинке */
 .card.big{width:auto!important;max-width:min(calc(100vw - 40px),470px);height:auto!important;aspect-ratio:auto;align-self:center;display:flex;background:transparent}
 .card.big img{width:auto;height:auto;max-width:min(calc(100vw - 46px),464px);max-height:min(46vh,380px);object-fit:contain;background:none;display:block}
@@ -201,11 +202,11 @@ function shell(){
 function go(i){ stopAll(); cur=i; shell(); screens[cur].enter(); }
 function start(){
   stopAll(); cur=0;
-  app.innerHTML='<div class="start"><img class="din" style="width:110px;margin-bottom:-6px" src="'+I("din_happy")+'" alt="Динь"><h1>Кто спрятал «Динь»?</h1><div class="sub">День 1. Где же звон?</div>'+
+  app.innerHTML='<div class="start"><img class="din" style="width:110px;margin-bottom:-6px" src="'+I("din_happy")+'" alt="Динь"><h1>Тайна притихшего леса</h1><div class="sub">День 1. Где же звон?</div>'+
   '<div class="plan"><b>План дня</b><ol><li>Задание 1: развитие неречевого слухового гнозиса</li><li>Задание 2: развитие связной речи и лексико-грамматического строя</li><li>Задание 3: развитие слухового внимания и памяти</li></ol></div>'+
   '<div class="note">Включите звук и сядьте рядом. Выбирайте уровень по речи ребёнка, а не только по возрасту. Уровень можно сменить в любой день.</div>'+
   LEVELS.map(function(l,i){return '<button class="btn pri lvlbtn" data-l="'+i+'"><span>'+l.t+'<small>'+l.s+'</small></span><span>›</span></button>';}).join("")+
-  '</div>';
+  '<div class="brand"><b>LOGOPLAN</b>Логопедическая студия Анастасии Лехман</div></div>';
   [].forEach.call(app.querySelectorAll(".lvlbtn"),function(b){ b.onclick=function(){ lvl=+b.dataset.l; ctx(); screens=buildScreens(); go(0); }; });
 }
 function finish(){
@@ -334,9 +335,9 @@ var ok=pts.every(function(d){return Math.abs(d[0]-m[0])<14&&Math.abs(d[1]-m[1])<
 if(ok)p.style.background="rgb("+m.join(",")+")";}catch(_){}},true);})();
 </script>
 <script>
-/* длинная подсказка взрослому сворачивается до 3 строк */
-(function(){var app=document.getElementById("app");function fix(){var h=document.querySelector(".hint");if(!h)return;h.classList.toggle("clamp",h.textContent.length>120);if(!h.__c){h.__c=1;h.addEventListener("click",function(){if(h.classList.contains("clamp"))h.classList.toggle("open");});}}
-new MutationObserver(fix).observe(app,{childList:true,subtree:true,characterData:true});fix();})();
+/* подсказка взрослому: не больше 3 строк, остальное раскрывается по стрелке */
+(function(){var app=document.getElementById("app");function fix(f){var h=document.querySelector(".hint");if(!h)return;var t=h.textContent;if(f!==true&&h.__t===t)return;h.__t=t;h.classList.remove("open");h.classList.add("clamp");if(h.scrollHeight<=h.clientHeight+2)h.classList.remove("clamp");if(!h.__c){h.__c=1;h.addEventListener("click",function(){if(h.classList.contains("clamp")||h.classList.contains("open"))h.classList.toggle("open");});}}
+new MutationObserver(fix).observe(app,{childList:true,subtree:true,characterData:true});window.addEventListener("resize",function(){fix(true);});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fix(true);});fix();})();
 </script>
 </body>
 </html>
